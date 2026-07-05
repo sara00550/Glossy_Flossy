@@ -1,0 +1,60 @@
+.Signbody {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-image: url("https://i.pinimg.com/736x/2b/92/29/2b9229f223d03cf64cd3ecd0d975429e.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: transparent;
+}
+
+.Signbox {
+  width: 450px;
+  margin: 50px auto;
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  background-color: #f9f9f9;
+}
+
+.SignHead {
+  font-size: 30px;
+  font-weight: bold;
+  text-align: center;
+  margin-top: 20px;
+  font-family: Georgia, serif;
+}
+
+.signtext {
+  font-size: 18px;
+  margin-bottom: 10px;
+  font-family: Arial, sans-serif;
+}
+
+.Signinput {
+  width: 90%;
+  padding: 10px;
+  margin-bottom: 20px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+.SignButton {
+  width: 100%;
+  padding: 10px;
+  background-color: #7702026e;
+  color: white;
+  font: 18px sans-serif;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.login {
+  text-align: center;
+  margin-top: 10px;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+}

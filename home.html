@@ -1,0 +1,423 @@
+<html>
+  <head>
+    <meta charset="UTF-8" />
+  
+    <link rel="stylesheet" href="home.css" />
+    <link rel="preconnect" href="signup.html" />
+    
+    <title>Glossy Flossy Home</title>
+  </head>
+  <body>
+    <div class="web_body">
+      <header>
+        <div class="header-left"></div>
+        <div class="logo-text">Glossy Flossy</div>
+        <div>
+  <button id="sign-btn">Sign Up</button>
+  <button id="logout-btn">Log Out</button>
+  <button id="cart-btn" onclick="window.location.href = 'cart.html'">
+    🛒 Cart (<span id="cart-count">0</span>)
+  </button>
+</div>
+      </header>
+      
+      <main class="main">
+        <h1 class="welcome-message">
+          Welcome to Glossy Flossy, <span id="username"></span>! 💗
+        </h1>
+        <hr/>
+        <p class="home-text">
+          Discover our latest products and enjoy your shopping experience!
+        </p>
+      </main>
+
+ 
+
+      <div class="products-container">
+        <p class="text_onrow">OUR SIGNATURE LIP GLOSSES</p>
+
+        <!-- الصف الأول -->
+        <div class="product-row">
+
+          <div class="product-item">
+             <img
+              src="https://i.pinimg.com/736x/28/dd/ec/28ddeccf6365792f99371f975070b057.jpg"
+              alt="Raspberry Jelly"
+              class="product-img"
+            />
+            <div class="product-info">
+               <h3>Raspberry Jelly</h3>
+              <p class="product-desc">A luscious berry-colored lip gloss with a sheer, glossy finish.</p>
+              <p class="product-price">$18</p>
+              <button
+                class="add-to-cart"
+                data-name="Raspberry Jelly"
+                data-price="18"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+      
+    
+
+          <div class="product-item">
+            <img
+              src="https://i.pinimg.com/736x/3c/8f/f4/3c8ff4910e9be3cd761ea0cde62d9618.jpg"
+              alt="Flossy pink"
+              class="product-img"
+            />
+            <div class="product-info">
+              <h3>Flossy pink</h3>
+              <p class="product-desc">Strong pink lip gloss that gives a subtle, elegant shine for everyday glamour.</p>
+              <p class="product-price">$18</p>
+              <button
+                class="add-to-cart"
+                data-name="Flossy pink"
+                data-price="18"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- الصف الثاني -->
+        <div class="product-row">
+          <div class="product-item">
+            <img
+              src="https://i.pinimg.com/736x/fb/fc/7e/fbfc7e549b4c1cf24615805568301eb8.jpg"
+              alt="sheer pink"
+              class="product-img"
+            />
+            <div class="product-info">
+              <h3>sheer pink</h3>
+              <p class="product-desc">Sheer glossy finish with berry shine</p>
+              <p class="product-price">$18</p>
+              <button
+                class="add-to-cart"
+                data-name="sheer pink"
+                data-price="18"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+
+          <div class="product-item">
+            <img
+              src="https://i.pinimg.com/736x/ed/6d/94/ed6d945a734f557b6119bbfc439d8e6c.jpg"
+              alt="Toast"
+              class="product-img"
+            />
+            <div class="product-info">
+              <h3>Toast</h3>
+              <p class="product-desc">Warm nude lip gloss with subtle shimmer, ideal for a sophisticated natural look.</p>
+              <p class="product-price">$18</p>
+              <button
+                class="add-to-cart"
+                data-name="Toast"
+                data-price="18"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!--الصف الثالث -->
+        <div class="product-row">
+          <div class="product-item">
+            <img
+              src="https://i.pinimg.com/736x/39/5e/c5/395ec5d5686c60a2b6ce2aed3c668b9c.jpg"
+              alt="Glased"
+              class="product-img"
+            />
+            <div class="product-info">
+              <h3>Glased</h3>
+              <p class="product-desc"> High-shine gloss that gives a glassy, reflective finish for bold and glamorous lips.</p>
+              <p class="product-price">$18</p>
+              <button
+                class="add-to-cart"
+                data-name="Glased"
+                data-price="18"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+
+          <div class="product-item">
+            <img
+              src="https://i.pinimg.com/736x/ef/1d/26/ef1d26395661012b10a927bd9a69835c.jpg"
+              alt="espresso"
+              class="product-img"
+            />
+            <div class="product-info">
+              <h3>Espresso</h3>
+              <p class="product-desc"> Rich deep brown lip gloss with a luscious glossy finish for a bold statement.</p>
+              <p class="product-price">$18</p>
+              <button
+                class="add-to-cart"
+                data-name="espresso"
+                data-price="18"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <p class="text_onrow">OUR NEW GlOSSY FLOSSY PRODUCTS!</p>
+        <!--الصف الرابع -->
+        <div class="product-row">
+          <div class="product-item">
+            <img
+              src="https://i.pinimg.com/1200x/55/bd/05/55bd05a6805e191beeaa462644d995d6.jpg"
+              alt="Rosewood"
+              class="product-img"
+            />
+            <div class="product-info">
+              <h3>Rosewood </h3>
+              <p class="product-desc">Your favorite new <strong> PINK </strong> lip liner is here! Highly pigmmented , this easy-to-use long lasting lip stain & lip liner delivers a no-bleed, natural matte lip finish with precision for 12hr stained lips.</p>
+              <p class="product-price">$8</p>
+              <button
+                class="add-to-cart"
+                data-name="Rosewood"
+                data-price="8"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+
+          <div class="product-item">
+            <img
+              src="https://i.pinimg.com/1200x/08/37/52/0837524e2b11800e8a6a80d722984f90.jpg"
+              alt="Warm Brown"
+              class="product-img"
+            />
+            <div class="product-info">
+              <h3> Warm Brown</h3>
+              <p class="product-desc">Your new favorite <strong>WORM BROWN</strong> lip liner is here! An easy-to-use, long-lasting lip stain & lip liner . Highly pigmented with moisturizing argan oil.</p>
+              
+              <p class="product-price">$8</p>
+              <button
+                class="add-to-cart"
+                data-name="Warm Brown"
+                data-price="8"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+
+           <p class="text_onrow">LET'S CREATE OUR LIPCOMBO</p>
+  
+
+  <div class="lip-combos">
+
+  <div class="combo-card">
+    <img src="https://i.pinimg.com/736x/f9/5d/c1/f95dc1c5f9e721f358dcc1e5a6586ae7.jpg"  alt="Cherry" class="combo-img , product-img" >
+    <h3>Cherry Lip Combo</h3>
+    <p>$25</p>
+
+    <button onclick="window.location.href='Cherry.html'">
+      View Details
+    </button>
+
+    <button class="add-to-cart"
+            data-name="Cherry"
+            data-price="25">
+      Add to Cart
+    </button>
+  </div>
+
+
+
+ <div class="combo-card">
+    <img src="https://i.pinimg.com/736x/d5/b2/03/d5b203591f4701b3765c37fa89e205c9.jpg"  alt="Cinnamon" class="combo-img , product-img" >
+    <h3>Cinnamon</h3>
+    <p>$25</p>
+
+    <button onclick="window.location.href='Cinnamon.html'">
+      View Details
+    </button>
+
+    <button class="add-to-cart"
+            data-name="Cinnamon"
+            data-price="25">
+      Add to Cart
+    </button>
+  </div>
+
+
+ <div class="combo-card">
+    <img src="https://i.pinimg.com/736x/f7/b5/2a/f7b52a22af5fb3948145bb0e077995f6.jpg"  alt="Wine Red" class="combo-img , product-img" >
+    <h3>Wine Red Lip Combo</h3>
+    <p>$25</p>
+
+    <button onclick="window.location.href='winered.html'">
+      View Details
+    </button>
+
+    <button class="add-to-cart"
+            data-name="Wine Red"
+            data-price="25">
+      Add to Cart
+    </button>
+  </div>
+
+  
+  <div class="combo-card">
+    <img src="https://i.pinimg.com/736x/98/17/68/98176881191619744d222ae06fb85b50.jpg"  alt="Twist" class="combo-img , product-img" >
+    <h3>Twist Lip Combo</h3>
+    <p>$25</p>
+
+    <button onclick="window.location.href='Twist.html'">
+      View Details
+    </button>
+
+    <button class="add-to-cart"
+            data-name="Twist"
+            data-price="25">
+      Add to Cart
+    </button>
+  </div>
+
+
+
+</div>
+
+
+
+    <section class="second_part">
+      <!-- القسم الأول: نص يمين / صورة يسار -->
+      <div class="content-row right-text">
+        <img
+          src="https://i.pinimg.com/736x/fc/a0/34/fca03413e3b870eb7f54445f035822eb.jpg"
+          alt="Glossy lips"
+          class="content-img"
+        />
+        <div class="content-text">
+          <h3>WHY GLOSSY FLOSSY?</h3>
+          <p>
+            At Glossy Flossy, we believe that beauty should be effortless and
+            accessible to everyone. Our lip glosses are designed to enhance your
+            natural beauty with a touch of shine and a burst of color. Whether
+            you're looking for a subtle sheen or a bold statement, our
+            collection has something for every style and occasion. We use
+            high-quality ingredients to ensure that our products not only look
+            good but also feel good on your lips. Join us on this glossy journey
+            and let your lips do the talking!
+          </p>
+        </div>
+      </div>
+
+      <!-- القسم الثاني: نص يسار / صورة يمين -->
+      <div class="content-row left-text">
+        <div class="content-text">
+          <h3>Glamour Meets Comfort</h3>
+          <p>
+            Experience the perfect blend of glamour and comfort with Glossy
+            Flossy. Our lip glosses are crafted to provide a long-lasting,
+            non-sticky finish that keeps your lips hydrated and radiant
+            throughout the day. With a wide range of shades and finishes, you
+            can mix and match to create your own unique lip combo. Embrace your
+            inner beauty and let Glossy Flossy be your go-to destination for all
+            things glossy!
+          </p>
+        </div>
+        <img
+          src="https://i.pinimg.com/1200x/1a/c7/5a/1ac75aabeef61802836273b51b9280bc.jpg"
+          alt="Hydrated lips"
+          class="content-img"
+        />
+      </div>
+
+      <!-- القسم الثالث: نص يمين / صورة يسار -->
+      <div class="content-row right-text">
+        <img
+          src="https://i.pinimg.com/736x/96/8d/d4/968dd403de75021dafc51821f4f1d915.jpg"
+          alt="Lip combo"
+          class="content-img"
+        />
+        <div class="content-text">
+          <h3>QUALITY YOU CAN TRUST</h3>
+          <p>
+            Our commitment to quality and customer satisfaction is at the heart
+            of everything we do. We strive to create products that not only meet
+            but exceed your expectations. With Glossy Flossy, you can trust that
+            you're getting a product that is both beautiful and reliable. We are
+            passionate about helping you express yourself through our lip
+            glosses and can't wait to see how you style them.
+          </p>
+        </div>
+      </div>
+
+      <!-- القسم الرابع: نص يسار / صورة يمين -->
+      <div class="content-row left-text">
+        <div class="content-text">
+          <h3>CONNECT WITH US</h3>
+          <p>
+            Follow us on social media for the latest updates, exclusive offers,
+            and beauty tips. Connect with us on Instagram, Facebook, and Twitter
+            to stay in the loop and share your Glossy Flossy moments with us!
+          </p>
+        </div>
+        <img
+          src="https://i.pinimg.com/736x/02/ab/2e/02ab2e5242d3b1dc3ca36ebc950c9ff5.jpg"
+          alt="Social media"
+          class="content-img"
+        />
+      </div>
+    </section>
+    <div class="footer-container">
+      <div class="footer">
+        <div class="footer-item">Free Shipping on Orders Over $50</div>
+        <div class="footer-item footer-text">
+          Thank you for visiting Glossy Flossy! We hope you find the perfect lip
+          gloss to add a touch of shine to your day. If you have any questions
+          or need assistance, please don't hesitate to reach out to our customer
+          service team. Happy shopping!
+        </div>
+        <div class="footer-item">📞 Customer Service: 1-800-GLOSSY-FLOSSY</div>
+        <div class="footer-item">
+          &copy; 2026 Glossy Flossy. All rights reserved.
+        </div>
+        <div class="footer-item">
+          Facing any issues? Please contact us via email or visit our support
+          page.
+        </div>
+
+
+       <div class="footer-item">
+  <strong>Contact us:</strong><br>
+  <a href="mailto:info@glossyflossy.com">info@glossyflossy.com</a>
+  <br><br>
+
+  <a href="https://www.instagram.com/">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" width="20">
+    Instagram
+  </a>
+  <br><br>
+  <a href="https://www.facebook.com/">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/0/05/Facebook_Logo_(2019).png" width="20">
+    Facebook
+  </a>
+  <br><br>
+  <a href="https://www.tiktok.com/">
+    <img src='tiktok.png' width="20" alt="TikTok" width="30">
+    TikTok
+</div>
+
+</div>
+      </div>
+    </div>
+
+    <script type="module" src="home.JS"></script>
+
+</div>
+  </body>
+</html>

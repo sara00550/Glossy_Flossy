@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Sign Up</title>
+    <link rel="stylesheet" href="signup.css" />
+  </head>
+
+  <body class="Signbody">
+    <div class="Signbox">
+      <h1 class="SignHead">Sign Up</h1>
+      <div>
+        <label class="signtext">Name:</label>
+        <input
+          type="text"
+          class="Signinput"
+          name="name"
+          class="Signinput"
+        /><br /><br />
+
+        <label class="signtext">Email:</label>
+        <input type="email" class="Signinput" name="email" /><br /><br />
+
+        <label class="signtext">Password:</label>
+        <input type="password" class="Signinput" name="password" /><br /><br />
+
+       <button id="sign-btn" class="SignButton">Sign Up</button><br /><br />
+        <div>
+          <p class="login">
+            Already have an account?
+            <a href="signin.html">Sign in</a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-app.js";
+import { getDatabase, ref, set } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-database.js";
+
+// 🔑 Firebase config
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "finalproject-196fe.firebaseapp.com",
+  projectId: "finalproject-196fe",
+  storageBucket: "finalproject-196fe.firebasestorage.app",
+  messagingSenderId: "10467588237",
+  appId: "1:10467588237:web:6f5b6df6045bdecaf4cac4"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const database = getDatabase(app);
+
+// زر Sign Up
+document.querySelector(".SignButton").addEventListener("click", function() {
+
+  const name = document.querySelector('input[name="name"]').value.trim();
+  const email = document.querySelector('input[name="email"]').value.trim();
+  const password = document.querySelector('input[name="password"]').value.trim();
+
+  if (!name || !email || !password) {
+    alert("Please fill all fields");
+    return;
+  }
+
+  // تسجيل المستخدم في Firebase
+  set(ref(database, "users/" + name), {
+    username: name,
+    email: email,
+    password: password
+  })
+  .then(() => {
+    // 🔥 نخزن الاسم مؤقت للعرض فقط في Home (Presentation)
+    sessionStorage.setItem("username", name);
+
+    // نفرغ الخانات
+    document.querySelector('input[name="name"]').value = "";
+    document.querySelector('input[name="email"]').value = "";
+    document.querySelector('input[name="password"]').value = "";
+
+    // نذهب للهوم
+    window.location.href = "home.html";
+  })
+  .catch((error) => {
+    alert("Error: " + error);
+  });
+
+});
+</script>
+
+  </body>
+</html>

@@ -1,0 +1,133 @@
+<!doctype html>
+
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Glossy Flossy Cart</title>
+    <link rel="stylesheet" href="cart.css" />
+  </head>
+
+  <body>
+    <header>
+      <div class="logo-text">Glossy Flossy</div>
+    </header>
+
+    <div class="cart-container">
+      <h2>Your Cart 🛒</h2>
+      <div id="cart-items"></div>
+      <div class="cart-summary" id="cart-summary"></div>
+
+      <div class="checkout-section"></div>
+    </div>
+
+    <script>
+      let cart = JSON.parse(sessionStorage.getItem("cart")) || [];
+      const cartItemsContainer = document.getElementById("cart-items");
+      const cartSummary = document.getElementById("cart-summary");
+      const checkoutSection = document.querySelector(".checkout-section");
+
+      const productImages = {
+        "Raspberry Jelly":
+          "https://i.pinimg.com/736x/28/dd/ec/28ddeccf6365792f99371f975070b057.jpg",
+        "Flossy pink":
+          "https://i.pinimg.com/736x/3c/8f/f4/3c8ff4910e9be3cd761ea0cde62d9618.jpg",
+        "sheer pink":
+          "https://i.pinimg.com/736x/b5/91/85/b591852c891f8da0297cff2bdd296f26.jpg",
+        Toast:
+          "https://i.pinimg.com/736x/ed/6d/94/ed6d945a734f557b6119bbfc439d8e6c.jpg",
+        Glased:
+          "https://i.pinimg.com/736x/39/5e/c5/395ec5d5686c60a2b6ce2aed3c668b9c.jpg",
+        espresso:
+          "https://i.pinimg.com/736x/ef/1d/26/ef1d26395661012b10a927bd9a69835c.jpg",
+        Rosewood:
+          "https://i.pinimg.com/1200x/55/bd/05/55bd05a6805e191beeaa462644d995d6.jpg",
+        "Warm Brown":
+          "https://i.pinimg.com/1200x/08/37/52/0837524e2b11800e8a6a80d722984f90.jpg",
+        "Wine Red":
+          "https://i.pinimg.com/736x/f7/b5/2a/f7b52a22af5fb3948145bb0e077995f6.jpg",
+        Twist:
+          "https://i.pinimg.com/736x/98/17/68/98176881191619744d222ae06fb85b50.jpg",
+        Cinnamon:
+          "https://i.pinimg.com/736x/d5/b2/03/d5b203591f4701b3765c37fa89e205c9.jpg",
+        Cherry:
+          "https://i.pinimg.com/736x/f9/5d/c1/f95dc1c5f9e721f358dcc1e5a6586ae7.jpg",
+      };
+
+      function renderCart() {
+      
+        cart = JSON.parse(sessionStorage.getItem("cart")) || [];
+
+        cartItemsContainer.innerHTML = "";
+        checkoutSection.innerHTML = "";
+
+        if (cart.length === 0) {
+          cartItemsContainer.innerHTML = `
+      <p class="empty-cart">Your cart is empty 💖</p>
+      <p class="empty-cart">Let's go back and shop</p>
+      <button onclick="window.location.href='home.html'" class="back-home">Back to Home</button>
+    `;
+          cartSummary.textContent = "";
+          return;
+        }
+
+        let combinedCart = {};
+        cart.forEach((item) => {
+          if (combinedCart[item.name]) {
+            combinedCart[item.name].quantity += 1;
+          } else {
+            combinedCart[item.name] = {
+              price: parseFloat(item.price),
+              quantity: 1,
+            };
+          }
+        });
+
+        let total = 0;
+        Object.keys(combinedCart).forEach((productName) => {
+          const { price, quantity } = combinedCart[productName];
+          total += price * quantity;
+
+          const itemDiv = document.createElement("div");
+          itemDiv.className = "cart-item";
+          const imageUrl =
+            productImages[productName] || "https://via.placeholder.com/100";
+
+          itemDiv.innerHTML = `
+      <img src="${imageUrl}" alt="${productName}" width="100">
+      <div class="cart-item-info">
+        <h3>${productName}</h3>
+        <p>Price: $${price} x ${quantity} = $${(price * quantity).toFixed(2)}</p>
+      </div>
+      <button onclick="removeItem('${productName}')">Remove</button>
+    `;
+          cartItemsContainer.appendChild(itemDiv);
+        });
+
+        cartSummary.textContent = "Total: $" + total.toFixed(2);
+
+        checkoutSection.innerHTML = `
+    <h3>Choose Payment Method:</h3>
+    <select id="payment-method">
+      <option value="credit">Credit Card</option>
+      <option value="paypal">PayPal</option>
+      <option value="cod">Cash on Delivery</option>
+    </select>
+    <button onclick="proceedPayment()" class="checkout-button">Proceed to Payment</button>
+  `;
+      }
+
+      function removeItem(productName) {
+        cart = cart.filter((item) => item.name !== productName);
+        sessionStorage.setItem("cart", JSON.stringify(cart));
+        renderCart();
+      }
+
+      function proceedPayment() {
+        const method = document.getElementById("payment-method").value;
+        alert(`You chose ${method}. Checkout functionality coming soon!`);
+      }
+
+      renderCart();
+    </script>
+  </body>
+</html>

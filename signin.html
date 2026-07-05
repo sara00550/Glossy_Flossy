@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Sign In</title>
+        <link rel="stylesheet" href="signin.css" />
+    </head>
+
+<body class="Signbody">
+
+  <div class="Signbox">
+    <h1 class="SignHead">Sign In</h1>
+    <span Class="welcomeMessage" class="welcomeback">Welcome back 💗</span><br><br>
+
+    <label class="signtext">Email:</label>
+    <input type="email" class="Signinput" name="email" /><br><br>
+
+    <label class="signtext">Password:</label>
+    <input type="password" class="Signinput" name="password" /><br><br>
+
+    <button type="button" class="SignButton">Sign In</button>
+  </div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-app.js";
+import { getDatabase, ref, get, child } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-database.js";
+
+//  Firebase
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "finalproject-196fe.firebaseapp.com",
+  projectId: "finalproject-196fe",
+  storageBucket: "finalproject-196fe.firebasestorage.app",
+  messagingSenderId: "10467588237",
+  appId: "1:10467588237:web:6f5b6df6045bdecaf4cac4"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const database = getDatabase(app);
+
+const button = document.querySelector(".SignButton");
+
+button.addEventListener("click", function () {
+
+  const email = document.querySelector('input[name="email"]').value.trim();
+  const password = document.querySelector('input[name="password"]').value.trim();
+
+  if (!email || !password) {
+    alert("Please fill all fields");
+    return;
+  }
+
+  const dbRef = ref(database);
+
+  get(child(dbRef, "users")).then((snapshot) => {
+    if (snapshot.exists()) {
+      let users = snapshot.val();
+      let found = false;
+      let username = "";
+
+      // البحث عن المستخدم
+      for (let id in users) {
+        if (users[id].email === email && users[id].password === password) {
+          found = true;
+          username = users[id].username;
+          break;
+        }
+      }
+
+      if (found) {
+        // نخزن الاسم مؤقت
+        sessionStorage.setItem("username", username);
+
+        
+        window.location.href = "home.html";
+
+      } else {
+        alert("Invalid email or password");
+      }
+
+    } else {
+      alert("No users found");
+    }
+  }).catch((error) => {
+    console.error(error);
+  }); 
+});
+</script>
+
+</body>
+</html>
